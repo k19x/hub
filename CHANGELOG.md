@@ -2,6 +2,15 @@
 
 As versões que têm arquivo para baixar. Os detalhes estão nas notas de cada release.
 
+## [0.11.0](https://github.com/k19x/hub/releases/tag/v0.11.0): Bancada, Trilho e instaladores
+
+30/12/2026
+
+- Hub Agente 0.11.0 com o visual Bancada, o rastro das ações, a busca no `Ctrl+K` e as configurações em seções.
+- Hub Web 1.2.0 com o visual Trilho, o tema Areia, a tela de hardware e o download de modelos do Hugging Face.
+- Primeiros instaladores para Windows, em `.exe` e `.msi`.
+- Imagens, vídeos, filmes, voz e chat privado no painel.
+
 ## [0.10.0](https://github.com/k19x/hub/releases/tag/v0.10.0): Agente no celular
 
 24/12/2026
