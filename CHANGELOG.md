@@ -2,6 +2,13 @@
 
 As versões que têm arquivo para baixar. Os detalhes estão nas notas de cada release.
 
+## [0.10.0](https://github.com/k19x/hub/releases/tag/v0.10.0): Agente no celular
+
+24/12/2026
+
+- App Android 0.5.0 com um agente que trabalha no próprio celular.
+- Temas Sinal, Colmeia e Impresso, e atualização dos motores pelo painel.
+
 ## [0.9.0](https://github.com/k19x/hub/releases/tag/v0.9.0): Subagentes e vagas do motor
 
 24/12/2026
