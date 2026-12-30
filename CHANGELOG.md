@@ -2,6 +2,13 @@
 
 As versões que têm arquivo para baixar. Os detalhes estão nas notas de cada release.
 
+## [0.9.0](https://github.com/k19x/hub/releases/tag/v0.9.0): Subagentes e vagas do motor
+
+24/12/2026
+
+- Subagentes de leitura no Hub Agente.
+- O painel mostra as vagas do motor e a fila.
+
 ## [0.8.0](https://github.com/k19x/hub/releases/tag/v0.8.0): Hub Agente no Linux
 
 23/12/2026
