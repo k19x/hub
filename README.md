@@ -129,3 +129,7 @@ Para atualizar, feche o programa e rode o instalador novo, do mesmo tipo que voc
 ## Versões
 
 O que mudou em cada uma está no [histórico de versões](CHANGELOG.md), e os arquivos, em [Releases](https://github.com/k19x/hub/releases). Achou um problema? Conte em [Issues](https://github.com/k19x/hub/issues), com a versão e o que você estava fazendo, sem incluir a sua chave.
+
+## Licença
+
+O Hub é gratuito, em casa e no trabalho, e o código é fechado. Você pode passar os instaladores adiante sem mudar nada neles, mas não pode vender os programas nem distribuir versões modificadas. Eles vêm sem garantia. O texto completo está na [licença de uso](LICENSE.md), em português e inglês.
