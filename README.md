@@ -13,6 +13,8 @@
 
 O **Hub Web** liga os modelos do seu PC a um endereço e uma chave só. O **Hub Agente** usa esses modelos para ler, mudar e testar os arquivos de um projeto, pedindo a sua aprovação.
 
+**[Conheça o Hub no site](https://k19x.github.io/hub/)**: como funciona, os programas em ação e o que o agente sabe fazer.
+
 Este repositório tem os instaladores e as notas de cada versão.
 
 ## Baixar
