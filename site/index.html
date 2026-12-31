@@ -73,17 +73,19 @@
       <h2>Desktop: o Hub Agente faz a tarefa na sua pasta</h2>
       <p>Escreva o que precisa. O modelo lê o projeto, propõe a mudança e espera a sua resposta. Nada é alterado sem você ver a diferença, a não ser que você escolha liberar.</p>
     </div>
+    <div class="show"><div>
     <figure class="screen" data-player>
       <video src="video/desktop.mp4" poster="img/desktop.webp" width="1200" height="750" muted loop playsinline preload="none" aria-label="Gravação do Hub Agente corrigindo o cálculo de um desconto: ele lê o arquivo, mostra a diferença, recebe a permissão e termina"></video>
       <button type="button" class="pause" aria-pressed="false">Pausar</button>
     </figure>
     <ol class="steps" id="steps"></ol>
+    </div>
     <ul class="facts">
       <li><b>Arquivos e documentos</b> Lê código, PDF, Word, Excel e PowerPoint.</li>
       <li><b>Comandos</b> Roda no PowerShell, ou no Bash do Linux, pedindo antes.</li>
       <li><b>Navegador próprio</b> Abre sites e testa páginas, com permissão por site.</li>
       <li><b>Volta atrás</b> Um botão desfaz a tarefa inteira.</li>
-    </ul>
+    </ul></div>
   </section>
 
   <section id="web">
@@ -91,11 +93,12 @@
       <h2>Web: veja o modelo trabalhando</h2>
       <p>O painel abre em qualquer navegador da sua rede. Ele mostra qual modelo está na placa, a que velocidade responde e quais experts está usando. São 13 temas, todos em claro e escuro.</p>
     </div>
-    <div class="pick" id="themes" role="group" aria-label="Tema do painel"></div>
+    <div class="show">
     <figure class="screen" data-player>
       <video id="theme" src="video/web-sinal.mp4" poster="img/web-sinal.webp" width="1200" height="750" muted loop playsinline preload="none" aria-label="Gravação da tela Ao vivo do painel, no tema escolhido"></video>
       <button type="button" class="pause" aria-pressed="false">Pausar</button>
     </figure>
+    <div class="pick" id="themes" role="group" aria-label="Tema do painel"></div></div>
     <div class="pair">
       <figure><img src="img/tela-modelos.webp" width="1440" height="900" loading="lazy" alt="Tela Modelos: o modelo na placa em destaque e os outros em lista, cada um com o botão Carregar"><figcaption><b>Trocar de modelo é um clique.</b> Carregar outro descarrega o atual, depois que as respostas em andamento terminam.</figcaption></figure>
       <figure><img src="img/tela-favo.webp" width="1440" height="900" loading="lazy" alt="Favo: colmeia com todas as telas em volta do modelo carregado"><figcaption><b>Ctrl+K abre o Favo.</b> Todas as telas em volta do modelo, com busca por modelo, conversa ou ação.</figcaption></figure>
@@ -120,8 +123,9 @@
       <p>O <code>hub-tui</code> traz o painel, a linha do tempo e a conversa para dentro do terminal. Usa só o Python, sem instalar mais nada.</p>
     </div>
     <div class="pick" id="chapters" role="group" aria-label="Partes da gravação"></div>
+    <div class="show">
     <figure class="term"><div class="bar"><span>hub-tui</span><button type="button" class="pause" id="termPause" aria-pressed="false">Pausar</button></div><pre id="term" role="img" aria-label="Gravação do hub-tui: o painel com o mapa de experts, a linha do tempo e uma conversa"></pre></figure>
-    <ul class="keys"><li><kbd>Tab</kbd> troca de tela</li><li><kbd>Enter</kbd> carrega o modelo</li><li><kbd>←</kbd> <kbd>→</kbd> voltam no tempo</li><li><kbd>r</kbd> <kbd>t</kbd> <kbd>l</kbd> pedidos, totais e logs</li></ul>
+    <ul class="keys"><li><kbd>Tab</kbd> troca de tela</li><li><kbd>Enter</kbd> carrega o modelo</li><li><kbd>←</kbd> <kbd>→</kbd> voltam no tempo</li><li><kbd>r</kbd> <kbd>t</kbd> <kbd>l</kbd> pedidos, totais e logs</li></ul></div>
   </section>
 
   <section id="code">
@@ -130,14 +134,16 @@
       <p>Abra na pasta do projeto e peça. Ele lê o código, mostra cada mudança, roda os testes e usa as mesmas ferramentas e aprovações do Hub Agente. Só o navegador fica de fora.</p>
     </div>
     <div class="pick" id="codeChapters" role="group" aria-label="Partes da gravação"></div>
+    <div class="show"><div>
     <figure class="term"><div class="bar"><span>hub-code</span><button type="button" class="pause" id="codePause" aria-pressed="false">Pausar</button></div><pre id="codeTerm" role="img" aria-label="Gravação do Hub Code: ele roda um teste que falha, corrige uma comparação no cálculo do frete, roda o teste de novo e mostra os seis temas"></pre></figure>
     <ul class="keys"><li><kbd>Shift+Tab</kbd> troca o que precisa de aprovação</li><li><kbd>@</kbd> anexa um arquivo</li><li><kbd>!</kbd> roda um comando seu</li><li><kbd>Esc</kbd> <kbd>Esc</kbd> volta a um pedido anterior</li></ul>
+    </div>
     <ul class="facts">
       <li><b>Modo plano</b> Estuda o projeto e propõe. Nada muda até você aprovar.</li>
       <li><b>Em scripts</b> <code>git diff | hub-code -p "revise"</code> responde e sai.</li>
       <li><b>Comandos seus</b> Um arquivo <code>.md</code> vira um comando com o nome dele.</li>
       <li><b>Memória</b> Guarda o que você mandar lembrar, por pasta.</li>
-    </ul>
+    </ul></div>
   </section>
 
   <section id="ferramentas">
