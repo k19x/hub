@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub: AI models on your PC, with a panel and an agent</title>
+<meta name="description" content="Run AI models on your PC and use them from Hub Agente, the web panel, the Android app, hub-tui or Hub Code. See how it works and what each one does.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 24'%3E%3Cpath fill='%2300c647' d='M11 1 20.5 6.5v11L11 23 1.5 17.5v-11z'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="pt-BR" href="https://k19x.github.io/hub/">
+<link rel="alternate" hreflang="en" href="https://k19x.github.io/hub/en/">
+<link rel="alternate" hreflang="x-default" href="https://k19x.github.io/hub/en/">
+<link rel="stylesheet" href="../site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h" viewBox="6 2 52 60"><path d="M25 7 6.9 17.5v29L25 57V39h14v18l18.1-10.5v-29L39 7v18H25z"/></symbol>
+<symbol id="i-gauge" viewBox="0 0 16 16"><path d="M2.5 11.5a5.7 5.7 0 1 1 11 0M8 10l2.5-3.5"/></symbol>
+<symbol id="i-chat" viewBox="0 0 16 16"><path d="M2.5 3.5h11v7.5H8L5 13.5V11H2.5z"/></symbol>
+<symbol id="i-cube" viewBox="0 0 16 16"><path d="M8 1.8 13.5 5v6L8 14.2 2.5 11V5zM2.5 5 8 8.2 13.5 5M8 8.2v6"/></symbol>
+<symbol id="i-hive" viewBox="0 0 16 16"><path d="M8 1.9 10.7 3.5v3.1L8 8.2 5.3 6.6V3.5zM4.7 7.8l2.6 1.5v3.1l-2.6 1.5-2.6-1.5V9.3zM11.3 7.8l2.6 1.5v3.1l-2.6 1.5-2.6-1.5V9.3z"/></symbol>
+<symbol id="i-swap" viewBox="0 0 16 16"><path d="M2.5 5.5h10M9.5 2.5l3 3-3 3M13.5 10.5h-10M6.5 7.5l-3 3 3 3"/></symbol>
+<symbol id="i-sum" viewBox="0 0 16 16"><path d="M3 13.5v-5M8 13.5v-11M13 13.5v-7"/></symbol>
+<symbol id="i-log" viewBox="0 0 16 16"><path d="M2.5 4h11M2.5 8h8M2.5 12h5"/></symbol>
+<symbol id="i-prefs" viewBox="0 0 16 16"><path d="M2.5 5h4M10.5 5h3M2.5 11h2M8.5 11h5"/><circle cx="8.5" cy="5" r="2"/><circle cx="6.5" cy="11" r="2"/></symbol>
+<symbol id="i-chip" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6.5 4V2M9.5 4V2M6.5 14v-2M9.5 14v-2M4 6.5H2M4 9.5H2M14 6.5h-2M14 9.5h-2"/></symbol>
+<symbol id="i-agent" viewBox="0 0 16 16"><path d="M6.500 4.300 11 6.900v5.200l-4.500 2.600L2 12.100V6.900z"/><path d="m12.700 1.300 1.900 1.100v2.200l-1.900 1.100-1.900-1.100V2.400z" fill="currentColor"/></symbol>
+<symbol id="i-mic" viewBox="0 0 16 16"><rect x="6" y="1.800" width="4" height="7.400" rx="2"/><path d="M3.500 7.500a4.500 4.500 0 0 0 9 0M8 12v2.200M5.800 14.200h4.400"/></symbol>
+<symbol id="i-save" viewBox="0 0 16 16"><path d="M8 2.500v7.500M4.800 7 8 10.200 11.200 7M2.500 13.500h11"/></symbol>
+<symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.3c0-.4-.3-.7-.7-.7H3.2c-.4 0-.7.3-.7.7v6.6c0 .4.3.7.7.7h.3"/></symbol>
+<symbol id="i-check" viewBox="0 0 16 16"><path d="m3 8.500 3.200 3.200L13 4.800"/></symbol>
+<symbol id="i-play" viewBox="0 0 16 16"><path d="m5 3.200 7.500 4.800L5 12.800z" fill="currentColor"/></symbol>
+<symbol id="i-pause" viewBox="0 0 16 16"><path d="M5.500 3.500v9M10.500 3.500v9" stroke-width="2.200"/></symbol>
+<symbol id="i-pic" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="m2.5 11.5 3.2-3.4 2.4 2.4 2-1.9 3.3 3"/><circle cx="10.8" cy="6" r=".9"/></symbol>
+<symbol id="i-film" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1.5"/><path d="m6.800 5.800 3.600 2.200-3.600 2.200z"/></symbol>
+<symbol id="i-side" viewBox="0 0 16 16"><path d="M10 3.5 5.5 8l4.5 4.5"/></symbol>
+<symbol id="i-back" viewBox="0 0 16 16"><path d="M13 8H3.500M7.500 3.800 3.300 8l4.200 4.200"/></symbol>
+<symbol id="i-plus" viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></symbol>
+<symbol id="i-x" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8"/></symbol>
+<symbol id="i-list" viewBox="0 0 16 16"><path d="M8 4.5V8l2.5 1.5M2.6 6.5A5.7 5.7 0 1 1 2.5 9M2.3 3.5v3h3"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 16 16"><path d="M6 11.500c0-1.500-2-2.200-2-4.800a4 4 0 0 1 8 0c0 2.600-2 3.300-2 4.800zM6.500 13.700h3"/></symbol>
+<symbol id="i-pin" viewBox="0 0 16 16"><path d="M5.500 2.500h5M6.300 2.500v4L4 9.500h8L9.700 6.500v-4M8 9.500v4"/></symbol>
+<symbol id="i-out" viewBox="0 0 16 16"><path d="M6.5 13.5h-4v-11h4M10 5l3 3-3 3M13 8H6"/></symbol>
+<symbol id="i-menu" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/></symbol>
+<symbol id="i-sun" viewBox="0 0 16 16"><circle cx="8" cy="8" r="3"/><path d="M8 1.300v1.500M8 13.200v1.500M1.300 8h1.500M13.200 8h1.500M3.300 3.300l1 1M11.700 11.700l1 1M3.300 12.700l1-1M11.700 4.300l1-1"/></symbol>
+<symbol id="i-tone" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.7"/><path d="M8 2.3v11.4M8 5h4.5M8 8h5.5M8 11h4.5"/></symbol>
+<symbol id="i-seek" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.500"/><path d="m10.300 10.300 3.200 3.200"/></symbol>
+<symbol id="i-hex" viewBox="0 0 22 24"><path d="M11 1.5 20.1 6.75v10.5L11 22.5 1.9 17.25V6.75z"/></symbol>
+<symbol id="i-home" viewBox="0 0 16 16"><path d="M2.5 7.5 8 2.8l5.500 4.700M4 6.500v7h8v-7"/></symbol>
+<symbol id="i-screen" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="8" rx="1"/><path d="M5.500 13.500h5M8 11v2.500"/></symbol>
+<symbol id="i-phone" viewBox="0 0 16 16"><rect x="4.500" y="1.800" width="7" height="12.400" rx="1.500"/><path d="M7.200 12h1.600"/></symbol>
+<symbol id="i-term" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="m4.800 6 2 2-2 2M8.500 10h2.700"/></symbol>
+<symbol id="i-code" viewBox="0 0 16 16"><path d="M5.500 4.500 2 8l3.500 3.500M10.500 4.500 14 8l-3.500 3.500M9 3.500l-2 9"/></symbol>
+<symbol id="i-link" viewBox="0 0 16 16"><path d="M6.500 9.500 9.500 6.500M7 4.500l1.300-1.300a2.600 2.600 0 0 1 3.700 3.700L10.700 8.200M9 11.500l-1.300 1.300A2.600 2.600 0 0 1 4 9.100l1.300-1.300"/></symbol>
+<symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.500" y="7" width="9" height="6.500" rx="1"/><path d="M5.500 7V5a2.500 2.500 0 0 1 5 0v2"/></symbol>
+<symbol id="i-table" viewBox="0 0 16 16"><path d="M2.500 3.500h11v9h-11zM2.500 6.500h11M6.500 6.500v6"/></symbol></svg>
+<a class="skip" href="#desktop">Skip to the programs</a>
+
+<header class="rail" id="rail">
+  <a class="brand" href="#inicio" aria-label="Hub: back to the start"><svg aria-hidden="true"><use href="#h"/></svg><b>Hub</b></a>
+  <button type="button" class="open" id="favoBtn" aria-haspopup="dialog" aria-label="Open quick navigation, with every part of the page"><svg class="ico" aria-hidden="true"><use href="#i-hive"/></svg><span class="t">Go to</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+  <nav id="nav" aria-label="Parts of the page">
+    <h2>Start</h2>
+    <a href="#inicio" class="foot"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg><span class="t">Home</span></a>
+    <a href="#como"><svg class="ico" aria-hidden="true"><use href="#i-swap"/></svg><span class="t">How it works</span></a>
+    <h2>Programs</h2>
+    <a href="#desktop" class="foot"><svg class="ico" aria-hidden="true"><use href="#i-screen"/></svg><span class="t">Desktop</span></a>
+    <a href="#web"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg><span class="t">Web</span></a>
+    <a href="#celular"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span class="t">Phone</span></a>
+    <a href="#terminal"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg><span class="t">Terminal</span></a>
+    <a href="#code"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg><span class="t">Hub Code</span></a>
+    <h2>Explore</h2>
+    <a href="#ferramentas" class="foot"><svg class="ico" aria-hidden="true"><use href="#i-agent"/></svg><span class="t">Tools</span></a>
+    <a href="#mais"><svg class="ico" aria-hidden="true"><use href="#i-pic"/></svg><span class="t">Beyond chat</span></a>
+    <a href="#qual"><svg class="ico" aria-hidden="true"><use href="#i-table"/></svg><span class="t">Which to use</span></a>
+    <h2>Use</h2>
+    <a href="#api"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg><span class="t">API</span></a>
+    <a href="#limites"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span class="t">Privacy</span></a>
+    <a href="#instalar" class="foot"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg><span class="t">Install</span></a>
+  </nav>
+  <a class="lang" href="../" hreflang="pt-BR" lang="pt-BR" title="Português"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg><span class="t">Português</span></a>
+  <a class="pill" href="#instalar" aria-label="Install Hub Web, 13 MB, for Windows"><svg class="ico" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg><strong>Install Hub Web</strong><small>13 MB, for Windows</small></a>
+</header>
+<dialog id="favo" aria-label="Go to a part of the page"><div id="hive"></div><p>Arrows to move, Enter to open, Esc to go back</p><button type="button" id="favoShut">Close</button></dialog>
+
+<main>
+<section id="inicio">
+  <div class="lead">
+    <a class="lang" href="../" hreflang="pt-BR" lang="pt-BR">Português</a>
+    <p class="state" id="state">Ready</p>
+    <h1>One model on your GPU. Five places to use it.</h1>
+    <p class="sub">Hub runs AI models on your PC and switches from one to another when you ask. Use it from the Windows program, the browser, your phone or the terminal, with the panel or the coding agent.</p>
+    <dl class="spec">
+      <div><dt>Engine</dt><dd>Strata or llama.cpp</dd></div>
+      <div><dt>On the GPU</dt><dd>One model at a time</dd></div>
+      <div><dt>API</dt><dd>OpenAI and Anthropic</dd></div>
+    </dl>
+    <p class="acts"><a class="do" href="#instalar">Install</a><a href="#como">How it works</a></p>
+  </div>
+  <figure class="mapa">
+    <canvas id="map" role="img" aria-label="Map of the model's experts: larger hexagons are the ones used most in the answer"></canvas>
+    <figcaption aria-hidden="true">Map of the experts: the larger hexagons are the ones used most in the answer.</figcaption>
+  </figure>
+  <ul class="index">
+    <li><a href="#desktop"><b>Desktop</b><span>Works on your files</span></a></li>
+    <li><a href="#web"><b>Web</b><span>Shows and switches models</span></a></li>
+    <li><a href="#celular"><b>Phone</b><span>Takes the hub with you</span></a></li>
+    <li><a href="#terminal"><b>Terminal</b><span>Runs the hub from the keyboard</span></a></li>
+    <li><a href="#code"><b>Hub Code</b><span>Codes with you in the terminal</span></a></li>
+  </ul>
+</section>
+
+<section id="como">
+  <div class="title">
+    <h2>How it works</h2>
+    <p>A regular graphics card holds one large model at a time. The hub sits in front of it: it takes the requests from every program, starts the right model and stops the previous one.</p>
+  </div>
+  <ol class="path">
+    <li><span class="cell" aria-hidden="true"><svg class="ico"><use href="#i-chat"/></svg></span><div><h3>Who asks</h3><p>Hub Agente, the panel, the phone, the terminal and any program that speaks the OpenAI or Anthropic API.</p></div></li>
+    <li class="hub"><span class="cell core" aria-hidden="true"><svg class="mark"><use href="#h"/></svg></span><div><h3>Hub</h3><p>One address and one key. It checks the request, keeps the queue and picks the engine.</p></div></li>
+    <li><span class="cell" aria-hidden="true"><svg class="ico"><use href="#i-prefs"/></svg></span><div><h3>Engine</h3><p>Strata or llama.cpp. Only the hub talks to it; the engine is not exposed on the network.</p></div></li>
+    <li><span class="cell" aria-hidden="true"><svg class="ico"><use href="#i-chip"/></svg></span><div><h3>Graphics card</h3><p>One model at a time. The heaviest ones share the work with RAM.</p></div></li>
+  </ol>
+
+  <div class="swap">
+    <div>
+      <h3>When the request is for another model</h3>
+      <ol class="turns">
+        <li>The answers in progress finish.</li>
+        <li>The current model leaves the GPU.</li>
+        <li class="busy">The new one loads, and requests wait in the queue.</li>
+        <li class="on">The answer arrives word by word.</li>
+      </ol>
+    </div>
+    <div>
+      <h3>Or let the hub choose</h3>
+      <p>With the model <code>auto</code>, it decides by fixed rules: whether the model reads images, whether the chat fits, whether it is code, and what is already on the GPU. It does not understand the subject, and sometimes gets it wrong; you can still choose by name.</p>
+      <div class="pick" id="asks" role="group" aria-label="Example request"></div>
+      <dl class="choice" id="choice" aria-live="polite" data-swap="true">
+        <div><dt>On the GPU</dt><dd>qwen4</dd></div><div><dt>Goes to</dt><dd>qwen4-balanced</dd></div><div><dt>Reason</dt><dd>The request looks like code, and this is the model chosen for code.</dd></div><div><dt>Switches model</dt><dd>Yes</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <h3>Measured on an RTX 3090, in December 2026</h3>
+  <div class="nums">
+    <div class="speed">
+      <p><b>230</b> tokens/s</p>
+      <p>on Qwen4 35B, with the expert map on. With it off, 255.</p>
+      <div class="bars" aria-hidden="true"><i style="--v:230"></i><span>Map on</span><i style="--v:255"></i><span>Off</span></div>
+    </div>
+    <ul>
+      <li><b>51 to 58 s</b><span>to load Qwen4 35B.</span></li>
+      <li><b>146 s</b><span>to make a 5 s video, with the chat model on the GPU.</span></li>
+      <li><b>30 s</b><span>to open the voice engine and listen to the recording.</span></li>
+    </ul>
+  </div>
+</section>
+
+  <section id="desktop" class="prog">
+    <div class="title"><h2>Desktop</h2><p>Hub Agente reads the project, proposes the change in your folder and waits for your answer.</p></div>
+    <dl class="spec"><div><dt>Runs on</dt><dd>Windows and Linux</dd></div><div><dt>Project files</dt><dd>Reads and edits</dd></div><div><dt>Models</dt><dd>Chooses which to use</dd></div><div><dt>Images and videos</dt><dd>With ComfyUI</dd></div></dl>
+    <div class="duo">
+      <figure class="frame" data-player>
+        <div class="bar"><svg class="ico" aria-hidden="true"><use href="#i-hex"/></svg><span>Hub Agente</span><button type="button" class="pause">Pause</button></div>
+        <video src="video/desktop.mp4" poster="img/desktop.webp" width="1200" height="750" muted loop playsinline preload="none" aria-label="Recording of Hub Agente fixing the math of a discount: it reads the file, shows the difference, gets permission and finishes"></video>
+        <ol class="steps" id="steps"></ol>
+      </figure>
+      <ul class="rows">
+        <li><b>You decide</b> Nothing changes before you see the difference, unless you choose to allow it.</li>
+        <li><b>Files and documents</b> Reads code, PDF, Word, Excel and PowerPoint.</li>
+        <li><b>Commands</b> Runs them in PowerShell, or in Bash on Linux, and asks first.</li>
+        <li><b>Its own browser</b> Opens sites and tests pages, with permission for each site.</li>
+        <li><b>Undo</b> One button undoes the whole task.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="web" class="prog">
+    <div class="title"><h2>Web</h2><p>The panel shows the model on the GPU, the speed of the answers and the experts in use.</p></div>
+    <dl class="spec"><div><dt>Runs on</dt><dd>Any browser on your network</dd></div><div><dt>Models</dt><dd>Loads and unloads</dd></div><div><dt>GPU data</dt><dd>Complete</dd></div><div><dt>Themes</dt><dd>13, all in light and dark</dd></div></dl>
+    <div class="duo">
+      <figure class="frame" data-player>
+        <div class="bar"><svg class="ico" aria-hidden="true"><use href="#i-hex"/></svg><span>Hub Web</span><button type="button" class="pause">Pause</button></div>
+        <video id="theme" src="video/web-sinal.mp4" poster="img/web-sinal.webp" width="1200" height="750" muted loop playsinline preload="none" aria-label="Recording of the panel's Live screen, in the chosen theme"></video>
+      </figure>
+      <div class="pick" id="themes" role="group" aria-label="Panel theme"></div>
+    </div>
+    <div class="pair">
+      <figure><img src="img/tela-modelos.webp" width="1440" height="900" loading="lazy" alt="Models screen: the model on the GPU stands out and the others are in a list, each with a Load button"><figcaption><b>Switching models is one click.</b> Loading another one unloads the current one, after the answers in progress finish.</figcaption></figure>
+      <figure><img src="img/tela-favo.webp" width="1440" height="900" loading="lazy" alt="Quick navigation: a honeycomb with every screen around the loaded model"><figcaption><b>Ctrl+K goes anywhere.</b> Every screen around the model, with a search for models, chats and actions.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="celular" class="prog">
+    <div class="title"><h2>Phone</h2><p>The same hub, from anywhere. The app tells you when the model loads or the answer is done, and has an agent that works on the phone itself.</p></div>
+    <div class="shelf">
+      <dl class="spec"><div><dt>Runs on</dt><dd>Android 8 or newer</dd></div><div><dt>Connection to the PC</dt><dd>Tailscale, with no ports open to the internet</dd></div><div><dt>Models</dt><dd>Loads and unloads</dd></div><div><dt>Edits files</dt><dd>Only text files in the allowed folder</dd></div></dl>
+      <div class="phones">
+      <figure><figcaption><b>Live</b> The state of the model at a glance.</figcaption><img src="img/celular-vivo.webp" width="720" height="1439" loading="lazy" alt="The app on a phone: Live screen with the model answering"></figure>
+      <figure><figcaption><b>Models</b> Load one before you get home.</figcaption><img src="img/celular-modelos.webp" width="720" height="1439" loading="lazy" alt="The app on a phone: list of models"></figure>
+      <figure><figcaption><b>Agent</b> Sets alarms, reads your calendar and asks first. Shown in Portuguese.</figcaption><img src="../img/celular-agente.webp" width="720" height="1439" loading="lazy" alt="The phone agent asking for permission to set an alarm for 7 am, in Portuguese"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="terminal" class="prog">
+    <div class="title"><h2>Terminal</h2><p><code>hub-tui</code> brings the dashboard, the timeline and the chat into the terminal.</p></div>
+    <dl class="spec"><div><dt>Runs on</dt><dd>Windows</dd></div><div><dt>Needs</dt><dd>Only Python, nothing else to install</dd></div><div><dt>Models</dt><dd>Loads and unloads</dd></div><div><dt>GPU data</dt><dd>Complete</dd></div></dl>
+    <div class="duo">
+      <div class="pick" id="chapters" role="group" aria-label="Parts of the recording"></div>
+      <figure class="frame">
+        <div class="bar"><svg class="ico" aria-hidden="true"><use href="#i-hex"/></svg><span>hub-tui</span><button type="button" class="pause" id="termPause">Pause</button></div>
+        <pre id="term" role="img" aria-label="Recording of hub-tui: the dashboard with the expert map, the timeline and a chat"></pre>
+      </figure>
+      <ul class="keys"><li><span><kbd>Tab</kbd></span> switches screens</li><li><span><kbd>Enter</kbd></span> loads the model</li><li><span><kbd>←</kbd> <kbd>→</kbd></span> go back in time</li><li><span><kbd>r</kbd> <kbd>t</kbd> <kbd>l</kbd></span> requests, totals and logs</li></ul>
+    </div>
+  </section>
+
+  <section id="code" class="prog">
+    <div class="title"><h2>Hub Code</h2><p>The agent inside the terminal. Open it in the project folder and ask: it reads the code, shows each change and runs the tests.</p></div>
+    <dl class="spec"><div><dt>Runs on</dt><dd>Windows, with Node.js 22</dd></div><div><dt>Tools and approvals</dt><dd>Same as Hub Agente</dd></div><div><dt>Left out</dt><dd>Only the browser</dd></div><div><dt>Images and videos</dt><dd>With ComfyUI</dd></div></dl>
+    <div class="duo">
+      <figure class="frame">
+        <div class="bar"><svg class="ico" aria-hidden="true"><use href="#i-hex"/></svg><span>hub-code</span><button type="button" class="pause" id="codePause">Pause</button></div>
+        <div class="pick" id="codeChapters" role="group" aria-label="Parts of the recording"></div>
+        <pre id="codeTerm" role="img" aria-label="Recording of Hub Code: it runs a failing test, fixes a comparison in the shipping cost, runs the test again and shows the six themes"></pre>
+      </figure>
+      <ul class="keys"><li><span><kbd>Shift+Tab</kbd></span> changes what needs approval</li><li><span><kbd>@</kbd></span> attaches a file</li><li><span><kbd>!</kbd></span> runs a command of yours</li><li><span><kbd>Esc</kbd> <kbd>Esc</kbd></span> goes back to an earlier request</li></ul>
+    </div>
+    <ul class="rows">
+      <li><b>Plan mode</b> Studies the project and proposes. Nothing changes until you approve.</li>
+      <li><b>In scripts</b> <code>git diff | hub-code -p "review this"</code> answers and exits.</li>
+      <li><b>Your own commands</b> A <code>.md</code> file becomes a command with its name.</li>
+      <li><b>Memory</b> Keeps what you tell it to remember, for each folder.</li>
+    </ul>
+  </section>
+
+  <section id="ferramentas">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-pen" viewBox="0 0 16 16"><path d="M10.8 2.7 13.3 5.2 5.4 13.1l-3.1.6.6-3.1zM9.2 4.3l2.5 2.5"/></symbol><symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.700"/><path d="M2.300 8h11.400M8 2.300c3.300 3.400 3.300 8 0 11.400M8 2.300c-3.300 3.400-3.300 8 0 11.400"/></symbol><symbol id="i-cal" viewBox="0 0 16 16"><rect x="2.500" y="3.500" width="11" height="10" rx="1"/><path d="M2.500 6.800h11M5.500 2v3M10.500 2v3"/></symbol></svg>
+    <div class="title"><h2>Tools</h2><p>The model acts only through these 14. The ones that change something show first what they will do.</p></div>
+    <div class="bar">
+      <div class="pick" id="where" role="group" aria-label="Show the tools of"></div>
+      <dl class="tally" id="tally"><div data-ask="no"><dt><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Does not ask</dt><dd>2</dd></div><div data-ask="yes"><dt><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks</dt><dd>9</dd></div><div data-ask="always"><dt><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Always asks</dt><dd>3</dd></div></dl>
+    </div>
+    <table aria-label="Tools of the agent">
+      <thead><tr><th scope="col">Tool</th><th scope="col">What it does</th><th scope="col">When it asks</th><th scope="col">Where</th></tr></thead>
+      <tbody id="tools">
+        <tr data-in="ac" data-ask="no"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-log"/></svg>Read and search</th><td>Lists folders, searches text and reads code, PDF, Word, Excel and PowerPoint.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Does not ask</b> Only if the file name suggests a password or a key.</td><td><span>Hub Agente,</span> <span>Hub Code</span></td></tr>
+        <tr data-in="ac" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-pen"/></svg>Edit files</th><td>Changes parts of files or creates them, only inside the chosen folder.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks</b> Shows the difference first.</td><td><span>Hub Agente,</span> <span>Hub Code</span></td></tr>
+        <tr data-in="ac" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg>Run commands</th><td>Uses PowerShell, or Bash on Linux. Keeps servers and long tasks in the background.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks</b> Shows the command first. You can allow the same command from then on.</td><td><span>Hub Agente,</span> <span>Hub Code</span></td></tr>
+        <tr data-in="a" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-globe"/></svg>Browser</th><td>Opens, reads, clicks, types, downloads and debugs pages, in a window you can use too.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks for each site</b> <code>localhost</code> does not ask.</td><td><span>Hub Agente</span></td></tr>
+        <tr data-in="cm" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-seek"/></svg>Search the web</th><td>Searches DuckDuckGo and reads pages, without signing in to accounts.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks</b> In Hub Code, for each site. On the phone, when the chat already has data of yours.</td><td><span>Hub Code,</span> <span>Phone</span></td></tr>
+        <tr data-in="ac" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-screen"/></svg>Windows programs</th><td>Opens a program, reads its buttons and fields, clicks and types.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks for each program</b> In each chat. To send, delete or pay, always.</td><td><span>Hub Agente,</span> <span>Hub Code</span></td></tr>
+        <tr data-in="acm" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-pic"/></svg>Images and videos</th><td>Creates and edits images and makes short videos, with ComfyUI on the PC.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks</b> Shows the request first.</td><td><span>Hub Agente,</span> <span>Hub Code,</span> <span>Phone</span></td></tr>
+        <tr data-in="ac" data-ask="no"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-hive"/></svg>Subagents</th><td>Hands parts of the study to up to six helpers, which only read.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Does not ask</b></td><td><span>Hub Agente,</span> <span>Hub Code</span></td></tr>
+        <tr data-in="ac" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-bulb"/></svg>Skills</th><td>Follows ready-made instructions for a type of task, in the Claude Code format.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks</b> Not to use your own. For the project's, the first time. To create or change one, always.</td><td><span>Hub Agente,</span> <span>Hub Code</span></td></tr>
+        <tr data-in="ac" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-link"/></svg>MCP connectors</th><td>Uses programs and services you connected.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks</b> At each use, or once per tool in the chat.</td><td><span>Hub Agente,</span> <span>Hub Code</span></td></tr>
+        <tr data-in="m" data-ask="always"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-copy"/></svg>Phone files</th><td>Reads documents and writes text files in the folder you allowed. Does not delete.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Always asks to write</b> Not to read.</td><td><span>Phone</span></td></tr>
+        <tr data-in="m" data-ask="always"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>Calendar, alarm and timer</th><td>Reads the calendar and creates events, alarms and timers.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Always asks to create</b> Not to read.</td><td><span>Phone</span></td></tr>
+        <tr data-in="m" data-ask="yes"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Other phone apps</th><td>Opens an app, reads the screen, taps and types. Stays out of banking apps and password managers it recognizes by name.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Asks for each app</b> In each chat. To send, pay or delete, always.</td><td><span>Phone</span></td></tr>
+        <tr data-in="m" data-ask="always"><th scope="row"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Termux</th><td>Runs commands in the phone's terminal.</td><td><b class="state"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Always asks</b> Shows the whole command on the screen.</td><td><span>Phone</span></td></tr>
+      </tbody></table>
+    <dl class="modes">
+      <div><dt>“Read only” mode</dt><dd>Takes away the tools that change something.</dd></div>
+      <div><dt>“Accept everything” mode</dt><dd>Skips almost every question. Use it in folders with a backup or with git.</dd></div>
+    </dl>
+  </section>
+
+  <section id="mais">
+    <div class="title"><h2>Beyond chat</h2><p>The panel also finds models for your PC, creates images, videos and speech, and keeps count of everything that went through the hub.</p></div>
+    <div class="spread">
+      <div class="shots">
+        <figure><img src="img/tela-loja.webp" width="1440" height="900" loading="lazy" alt="Models for this PC window: a list of Hugging Face models with the note Fits on the GPU, the size and a Download button"><figcaption><b>Models that fit your PC.</b> The hub reads the GPU and the memory and says, for each Hugging Face model, whether it fits. It downloads it, checks it and leaves it ready to use.</figcaption></figure>
+        <figure><img src="img/tela-pedidos.webp" width="1440" height="900" loading="lazy" alt="Requests screen: time, model, origin, result, tokens, duration and speed of each request"><figcaption><b>Every request is recorded.</b> Time, model, origin, tokens and speed of the last 1,000, without the text of the chats.</figcaption></figure>
+      </div>
+      <div class="comb"><ul>
+        <li class="cell"><svg class="ico" aria-hidden="true"><use href="#i-pic"/></svg><b>Images</b><small>Creates, edits, enlarges and removes backgrounds, with ComfyUI.</small></li>
+        <li class="cell"><svg class="ico" aria-hidden="true"><use href="#i-film"/></svg><b>Videos and films</b><small>Clips of 3 or 5 s. A story becomes up to 12 scenes, which you review first. No sound.</small></li>
+        <li class="cell"><svg class="ico" aria-hidden="true"><use href="#i-mic"/></svg><b>Voice</b><small>Reads a text in the voice of a recording of yours, or of someone who agreed.</small></li>
+        <li class="cell"><svg class="ico" aria-hidden="true"><use href="#i-hive"/></svg><b>Experts by subject</b><small>Shows which parts of the model work most on code, math or Portuguese.</small></li>
+        <li class="cell"><svg class="ico" aria-hidden="true"><use href="#i-chat"/></svg><b>Chats everywhere</b><small>If you turn it on, the panel's chats show up on the PC and the phone.</small></li>
+        <li class="cell"><svg class="ico" aria-hidden="true"><use href="#i-cube"/></svg><b>Wallpaper</b><small>Nine 3D themes in Wallpaper Engine, with the hub's numbers.</small></li>
+      </ul></div>
+    </div>
+  </section>
+
+  <section id="qual">
+    <div class="title"><h2>Which to use</h2><p>They all talk to the same hub. A model you load in one shows up in the others.</p></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparison of the programs"><table>
+      <thead><tr><th scope="col">I want to</th><th scope="col"><svg class="ico" aria-hidden="true"><use href="#i-screen"/></svg>Desktop</th><th scope="col"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg>Web</th><th scope="col"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg>Phone</th><th scope="col"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg>Terminal</th><th scope="col"><svg class="ico" aria-hidden="true"><use href="#i-code"/></svg>Hub Code</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Chat with the model</th><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td></tr>
+        <tr><th scope="row">Load and unload models</th><td>Chooses the model</td><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td><td>Chooses the model</td></tr>
+        <tr><th scope="row">Edit project files</th><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td><td class="n"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>No</td><td>Only text files in the allowed folder</td><td class="n"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>No</td><td class="y"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>Yes</td></tr>
+        <tr><th scope="row">Create images and videos</th><td>With ComfyUI</td><td>With ComfyUI</td><td>With ComfyUI</td><td class="n"><svg class="hex" viewBox="0 0 22 24" aria-hidden="true"><use href="#i-hex"/></svg>No</td><td>With ComfyUI</td></tr>
+        <tr><th scope="row">Watch the GPU</th><td>Summary</td><td>Complete</td><td>Complete</td><td>Complete</td><td>Summary</td></tr>
+        <tr><th scope="row">Runs on</th><td>Windows and Linux</td><td>Any browser</td><td>Android 8 or newer</td><td>Windows</td><td>Windows, with Node.js 22</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="api">
+    <div class="title"><h2>API</h2><p>Change the address and the key in the program you already use. A model name the hub does not know goes to the default model.</p></div>
+    <div class="row"><div><h3>OpenAI format</h3><p>For programs that use the OpenAI API.</p></div><div class="field"><code>http://127.0.0.1:8088/v1</code><button type="button" data-copy aria-label="Copy the OpenAI format address">Copy</button></div></div>
+    <div class="row"><div><h3>Anthropic format</h3><p>It also works for Claude Code. The key goes in <code>x-api-key</code>.</p></div><div class="field"><code>http://127.0.0.1:8088</code><button type="button" data-copy aria-label="Copy the Anthropic format address">Copy</button></div></div>
+    <div class="row"><div><h3>First request</h3><p>Replace <code>YOUR_KEY</code> with the hub's key.</p></div><div class="shell"><span><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg>Bash</span><code>curl http://127.0.0.1:8088/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "auto", "messages": [{"role": "user", "content": "Hello!"}]}'</code><button type="button" data-copy aria-label="Copy the first request">Copy</button></div></div>
+  </section>
+
+  <section id="limites">
+    <div class="title"><h2>Privacy and limits</h2><p>What stays on your PC, what leaves it and what still needs care.</p></div>
+    <div class="sides">
+      <div class="in"><h3><svg class="ico" aria-hidden="true"><use href="#i-screen"/></svg>Stays on the PC</h3><ul><li>The models run on it.</li><li>The hub does not write the text of the chats in its logs.</li><li>The panel's chats stay in the browser, unless you choose to keep them on the hub.</li></ul></div>
+      <div class="out"><h3><svg class="ico" aria-hidden="true"><use href="#i-out"/></svg>Uses the internet</h3><ul><li>Searching for and downloading models.</li><li>Checking engine versions.</li><li>Tasks where the agent opens sites, searches or uses a connector.</li></ul></div>
+    </div>
+    <h3 class="sub">Take care</h3>
+    <dl class="care">
+      <div><dt>Local network</dt><dd>Once installed, the hub answers only on the PC itself. If you open it to the network without HTTPS, the key and the chats travel unencrypted. Tailscale solves this.</dd></div>
+      <div><dt>Commands</dt><dd>An approved command runs with your user's permissions and can reach outside the folder. “Undo the task” does not cover what it changed there. Read it before you allow it.</dd></div>
+      <div><dt>Not encrypted</dt><dd>Hub Agente's chats, and the ones you keep on the hub, are plain files on the disk.</dd></div>
+    </dl>
+  </section>
+
+  <section id="instalar">
+    <div class="title"><h2>Install</h2><p>Start with Hub Web, on the PC that will run the models. It installs for your user only and does not ask for an administrator. It also works without a graphics card, only slower.</p></div>
+    <ol>
+      <li>
+        <div class="band">
+          <div><p class="step">Step 1</p><h3>Hub Web</h3><p>The hub and the panel. It opens in the browser with the key already copied: paste it with <kbd>Ctrl+V</kbd>.</p></div>
+          <a class="act" href="https://github.com/k19x/hub/releases/download/v0.11.0/Hub-Web-1.2.0-instalador.exe"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>Download Hub Web</a>
+          <dl><div><dt>Version</dt><dd>1.2.0</dd></div><div><dt>Size</dt><dd>13 MB</dd></div><div><dt>System</dt><dd>Windows <small>64-bit</small></dd></div><div><dt>File</dt><dd>.exe</dd></div></dl>
+        </div>
+        <p class="note">The installers are not digitally signed yet, and Windows may warn that the publisher is unknown. Compare the file with the SHA&#8209;256 in the <a href="https://github.com/k19x/hub/releases/latest">release notes</a> before you open it.</p>
+      </li>
+      <li class="item"><span class="cell" aria-hidden="true"><b>2</b></span><div><h3>Engine and model</h3><p>Download llama.cpp. In the Hub Web icon, next to the clock, use <b>Choose the engine</b> and point to <code>llama-server.exe</code>. Then, in the panel, open <b>Models</b> and <b>Download model</b>.</p></div><a class="act" href="https://github.com/ggml-org/llama.cpp/releases">See llama.cpp</a></li>
+      <li class="item"><span class="cell" aria-hidden="true"><b>3</b></span><div><h3>Hub Agente</h3><p>On this PC or another one. It needs <a href="https://github.com/PowerShell/PowerShell/releases">PowerShell 7</a> to run commands. The first time, enter the hub's address and the key. On Linux, use <a href="https://github.com/k19x/hub/releases/tag/v0.9.0">version 0.9.0, an AppImage</a>.</p></div><dl><div><dt>Version</dt><dd>0.11.0</dd></div><div><dt>Size</dt><dd>108 MB, .exe</dd></div><div><dt>System</dt><dd>Windows 64-bit</dd></div></dl><a class="act" href="https://github.com/k19x/hub/releases/download/v0.11.0/Hub-Agente-0.11.0-instalador.exe"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>Download Hub Agente</a></li>
+    </ol>
+    <h3 class="sub">Then, if you like</h3>
+    <ul>
+      <li class="item"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><div><h3>Phone</h3><p>Install the Android app 0.5.0, and Tailscale on the PC and the phone. On the hub's PC, publish the address to your devices:</p><div class="field"><code>tailscale serve --bg --https=443 http://127.0.0.1:8088</code><button type="button" data-copy aria-label="Copy the Tailscale command">Copy</button></div></div><dl><div><dt>Version</dt><dd>0.5.0</dd></div><div><dt>System</dt><dd>Android</dd></div></dl><a class="act" href="https://github.com/k19x/hub/releases/tag/v0.10.0">See the Android app</a></li>
+      <li class="item"><svg class="ico" aria-hidden="true"><use href="#i-term"/></svg><div><h3>Terminal and Hub Code</h3><p>No published installer yet. News comes out on the releases page.</p></div><a class="act" href="https://github.com/k19x/hub/releases">See the releases</a></li>
+    </ul>
+  </section>
+
+  <footer id="fim"><svg aria-hidden="true"><use href="#h"/></svg><p>The screens are from the real programs, connected to a demo hub. The models, answers and speeds in them are examples. Some are from the version in development and may have more than the published one.</p><a class="act" href="https://github.com/k19x/hub">Hub on GitHub</a></footer>
+</main>
+<p class="sr" role="status" id="live"></p>
+<script src="gravado.js"></script>
+<script src="gravado-code.js"></script>
+<script src="site.js"></script>
+</body>
+</html>

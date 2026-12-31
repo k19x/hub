@@ -22,6 +22,9 @@ const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced
   // an arrow goes to the nearest cell on that side
   box.onkeydown = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], at = cells.indexOf(document.activeElement); if (!d || at < 0) return; e.preventDefault(); const spot = i => phone.matches ? HIVE[i].slice(5) : HIVE[i].slice(3, 5), [x, y] = spot(at); let best = -1, far = 1e9; cells.forEach((c, i) => { const [a, b] = spot(i), along = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); if (along > 0 && along + off * 2 < far) { far = along + off * 2; best = i; } }); if (best >= 0) cells[best].focus(); };
 }
+/* the other language opens at the same part */
+for (const a of document.querySelectorAll("a.lang")) a.addEventListener("click", () => { const at = $("nav").querySelector("[aria-current]"); a.hash = at && scrollY > 40 ? at.hash : ""; });
+
 /* the map: it fills while the stage is yellow, as a model that loads, and then follows the recorded use of the experts */
 {
   const c = $("map"), g = c.getContext("2d"), [COLS, ROWS, maps] = MAPA, sets = maps.map(m => [...m].map(x => x / 9)); let now = sets[0].slice(), to = 0, seen = true, w = 0, h = 0, fill = calm ? 1 : 0, last = 0, next = 0;
