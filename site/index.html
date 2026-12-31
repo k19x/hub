@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hub: modelos de IA no seu PC, com painel e agente</title>
+<meta name="description" content="Rode modelos de IA no seu PC e use pelo Hub Agente, pelo painel web, pelo app Android, pelo hub-tui ou pelo Hub Code. Veja como funciona e o que cada um faz.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 24'%3E%3Cpath fill='%2300c647' d='M11 1 20.5 6.5v11L11 23 1.5 17.5v-11z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="site.css">
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="h" viewBox="0 0 64 64"><path d="M25,7L6.9,17.5v29L25,57V39h14v18l18.1,-10.5v-29L39,7v18H25z"/></symbol></svg>
+<a class="skip" href="#desktop">Pular para os programas</a>
+
+<header class="hero" id="inicio" data-state="ready">
+  <nav aria-label="Partes da página"><a class="brand" href="#inicio"><svg aria-hidden="true"><use href="#h"/></svg>Hub</a><a href="#como">Como funciona</a><a href="#desktop">Programas</a><a href="#ferramentas">Ferramentas</a><a href="#api">API</a><a href="#instalar">Instalar</a></nav>
+  <div class="lead">
+    <p class="state" id="state">Pronto</p>
+    <h1>Um modelo na sua placa. Cinco lugares para usar.</h1>
+    <p class="sub">O Hub roda os modelos de IA no seu PC e troca de um para outro quando você pede. Use pelo programa do Windows, pelo navegador, pelo celular ou pelo terminal, com o painel ou com o agente de código.</p>
+  </div>
+  <canvas id="map" role="img" aria-label="Mapa dos experts do modelo: hexágonos maiores são os mais usados na resposta"></canvas>
+  <ul class="index">
+    <li><a href="#desktop"><b>Desktop</b><span>Trabalha nos seus arquivos</span></a></li>
+    <li><a href="#web"><b>Web</b><span>Mostra e troca os modelos</span></a></li>
+    <li><a href="#celular"><b>Celular</b><span>Leva o hub com você</span></a></li>
+    <li><a href="#terminal"><b>Terminal</b><span>Opera o hub pelo teclado</span></a></li>
+    <li><a href="#code"><b>Hub Code</b><span>Programa com você no terminal</span></a></li>
+  </ul>
+</header>
+
+<main>
+  <section id="como">
+    <div class="say">
+      <h2>Como funciona: um endereço, e o hub cuida da placa</h2>
+      <p>Uma placa de vídeo comum guarda um modelo grande por vez. O hub fica na frente dela: recebe os pedidos de todos os programas, liga o modelo certo e desliga o anterior.</p>
+    </div>
+    <div class="path">
+      <div><b>Quem pede</b><p>Hub Agente, painel, celular, terminal e qualquer programa que fale com a API da OpenAI ou da Anthropic.</p></div>
+      <div class="hub"><b>Hub</b><p>Um endereço e uma chave. Confere o pedido, organiza a fila e escolhe o motor.</p></div>
+      <div><b>Motor</b><p>Strata ou llama.cpp. Só o hub fala com ele; o motor não fica exposto na rede.</p></div>
+      <div><b>Placa de vídeo</b><p>Um modelo por vez. Os mais pesados dividem o trabalho com a RAM.</p></div>
+    </div>
+    <h3>Quando o pedido é para outro modelo</h3>
+    <ol class="turns">
+      <li>As respostas em andamento terminam.</li>
+      <li>O modelo atual sai da placa.</li>
+      <li>O novo carrega, e os pedidos esperam na fila.</li>
+      <li>A resposta chega palavra por palavra.</li>
+    </ol>
+    <div class="auto">
+      <div><h3>Ou deixe o hub escolher</h3><p>Com o modelo <code>auto</code>, ele decide por regras fixas: se o modelo lê a imagem, se a conversa cabe, se é código e o que já está na placa. Não entende o assunto, e às vezes erra; escolher pelo nome continua valendo.</p></div>
+      <div>
+        <div class="pick" id="asks" role="group" aria-label="Exemplo de pedido"></div>
+        <dl class="choice" id="choice" aria-live="polite">
+          <div><dt>Na placa</dt><dd>qwen4</dd></div><div><dt>Vai para</dt><dd>qwen4-balanced</dd></div><div><dt>Motivo</dt><dd>O pedido parece código, e este é o modelo escolhido para código.</dd></div>
+        </dl>
+      </div>
+    </div>
+    <h3>Medido numa RTX 3090, em dezembro de 2026</h3>
+    <ul class="facts">
+      <li><b>51 a 58 s</b> para carregar o Qwen4 35B.</li>
+      <li><b>230 tokens/s</b> nesse modelo com o mapa de experts ligado, e 255 com ele desligado.</li>
+      <li><b>146 s</b> para fazer um vídeo de 5 s, com o modelo de conversa na placa.</li>
+      <li><b>30 s</b> para abrir o motor de voz e ouvir a gravação.</li>
+    </ul>
+  </section>
+
+  <section id="desktop">
+    <div class="say">
+      <h2>Desktop: o Hub Agente faz a tarefa na sua pasta</h2>
+      <p>Escreva o que precisa. O modelo lê o projeto, propõe a mudança e espera a sua resposta. Nada é alterado sem você ver a diferença, a não ser que você escolha liberar.</p>
+    </div>
+    <figure class="screen" data-player>
+      <video src="video/desktop.mp4" poster="img/desktop.webp" width="1200" height="750" muted loop playsinline preload="none" aria-label="Gravação do Hub Agente corrigindo o cálculo de um desconto: ele lê o arquivo, mostra a diferença, recebe a permissão e termina"></video>
+      <button type="button" class="pause" aria-pressed="false">Pausar</button>
+    </figure>
+    <ol class="steps" id="steps"></ol>
+    <ul class="facts">
+      <li><b>Arquivos e documentos</b> Lê código, PDF, Word, Excel e PowerPoint.</li>
+      <li><b>Comandos</b> Roda no PowerShell, ou no Bash do Linux, pedindo antes.</li>
+      <li><b>Navegador próprio</b> Abre sites e testa páginas, com permissão por site.</li>
+      <li><b>Volta atrás</b> Um botão desfaz a tarefa inteira.</li>
+    </ul>
+  </section>
+
+  <section id="web">
+    <div class="say">
+      <h2>Web: veja o modelo trabalhando</h2>
+      <p>O painel abre em qualquer navegador da sua rede. Ele mostra qual modelo está na placa, a que velocidade responde e quais experts está usando. São 13 temas, todos em claro e escuro.</p>
+    </div>
+    <div class="pick" id="themes" role="group" aria-label="Tema do painel"></div>
+    <figure class="screen" data-player>
+      <video id="theme" src="video/web-sinal.mp4" poster="img/web-sinal.webp" width="1200" height="750" muted loop playsinline preload="none" aria-label="Gravação da tela Ao vivo do painel, no tema escolhido"></video>
+      <button type="button" class="pause" aria-pressed="false">Pausar</button>
+    </figure>
+    <div class="pair">
+      <figure><img src="img/tela-modelos.webp" width="1440" height="900" loading="lazy" alt="Tela Modelos: o modelo na placa em destaque e os outros em lista, cada um com o botão Carregar"><figcaption><b>Trocar de modelo é um clique.</b> Carregar outro descarrega o atual, depois que as respostas em andamento terminam.</figcaption></figure>
+      <figure><img src="img/tela-favo.webp" width="1440" height="900" loading="lazy" alt="Favo: colmeia com todas as telas em volta do modelo carregado"><figcaption><b>Ctrl+K abre o Favo.</b> Todas as telas em volta do modelo, com busca por modelo, conversa ou ação.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="celular">
+    <div class="say">
+      <h2>Celular: o mesmo hub, de qualquer lugar</h2>
+      <p>O app Android fala com o PC pelo Tailscale, sem abrir portas na internet. Ele avisa quando o modelo carrega ou a resposta termina. E tem um agente que trabalha no próprio aparelho.</p>
+    </div>
+    <div class="phones">
+      <figure><div class="phone"><img src="img/celular-vivo.webp" width="720" height="1439" loading="lazy" alt="App no celular: tela Ao vivo com o modelo pronto"></div><figcaption><b>Ao vivo</b> O estado do modelo num olhar.</figcaption></figure>
+      <figure><div class="phone"><img src="img/celular-modelos.webp" width="720" height="1439" loading="lazy" alt="App no celular: lista de modelos"></div><figcaption><b>Modelos</b> Carregue antes de chegar em casa.</figcaption></figure>
+      <figure><div class="phone"><img src="img/celular-agente.webp" width="720" height="1439" loading="lazy" alt="Agente do celular pedindo permissão para criar um alarme às 7h"></div><figcaption><b>Agente</b> Cria alarmes, lê a agenda e pede permissão.</figcaption></figure>
+    </div>
+  </section>
+
+  <section id="terminal">
+    <div class="say">
+      <h2>Terminal: sem tirar a mão do teclado</h2>
+      <p>O <code>hub-tui</code> traz o painel, a linha do tempo e a conversa para dentro do terminal. Usa só o Python, sem instalar mais nada.</p>
+    </div>
+    <div class="pick" id="chapters" role="group" aria-label="Partes da gravação"></div>
+    <figure class="term"><div class="bar"><span>hub-tui</span><button type="button" class="pause" id="termPause" aria-pressed="false">Pausar</button></div><pre id="term" role="img" aria-label="Gravação do hub-tui: o painel com o mapa de experts, a linha do tempo e uma conversa"></pre></figure>
+    <ul class="keys"><li><kbd>Tab</kbd> troca de tela</li><li><kbd>Enter</kbd> carrega o modelo</li><li><kbd>←</kbd> <kbd>→</kbd> voltam no tempo</li><li><kbd>r</kbd> <kbd>t</kbd> <kbd>l</kbd> pedidos, totais e logs</li></ul>
+  </section>
+
+  <section id="code">
+    <div class="say">
+      <h2>Hub Code: o agente dentro do terminal</h2>
+      <p>Abra na pasta do projeto e peça. Ele lê o código, mostra cada mudança, roda os testes e usa as mesmas ferramentas e aprovações do Hub Agente. Só o navegador fica de fora.</p>
+    </div>
+    <div class="pick" id="codeChapters" role="group" aria-label="Partes da gravação"></div>
+    <figure class="term"><div class="bar"><span>hub-code</span><button type="button" class="pause" id="codePause" aria-pressed="false">Pausar</button></div><pre id="codeTerm" role="img" aria-label="Gravação do Hub Code: ele roda um teste que falha, corrige uma comparação no cálculo do frete, roda o teste de novo e mostra os seis temas"></pre></figure>
+    <ul class="keys"><li><kbd>Shift+Tab</kbd> troca o que precisa de aprovação</li><li><kbd>@</kbd> anexa um arquivo</li><li><kbd>!</kbd> roda um comando seu</li><li><kbd>Esc</kbd> <kbd>Esc</kbd> volta a um pedido anterior</li></ul>
+    <ul class="facts">
+      <li><b>Modo plano</b> Estuda o projeto e propõe. Nada muda até você aprovar.</li>
+      <li><b>Em scripts</b> <code>git diff | hub-code -p "revise"</code> responde e sai.</li>
+      <li><b>Comandos seus</b> Um arquivo <code>.md</code> vira um comando com o nome dele.</li>
+      <li><b>Memória</b> Guarda o que você mandar lembrar, por pasta.</li>
+    </ul>
+  </section>
+
+  <section id="ferramentas">
+    <div class="say">
+      <h2>O que o agente sabe fazer, e quando pergunta</h2>
+      <p>O modelo só age pelas ferramentas desta lista. As que mudam algo mostram antes o que vão fazer. O modo “Só leitura” tira essas da mão dele; o “Aceitar tudo” dispensa quase todas as perguntas, então use em pastas com cópia ou com git.</p>
+    </div>
+    <div class="pick" id="where" role="group" aria-label="Mostrar as ferramentas de"></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Ferramentas do agente"><table class="tools">
+      <thead><tr><th scope="col">Ferramenta</th><th scope="col">O que faz</th><th scope="col">Quando pergunta</th><th scope="col">Onde</th></tr></thead>
+      <tbody id="tools">
+        <tr data-in="ac"><th scope="row">Ler e procurar</th><td class="no">Lista pastas, procura textos e lê código, PDF, Word, Excel e PowerPoint.</td><td>Não pergunta. Só se o nome do arquivo sugere senha ou chave.</td><td class="no">Hub Agente, Hub Code</td></tr>
+        <tr data-in="ac"><th scope="row">Editar arquivos</th><td class="no">Muda trechos ou cria arquivos, só dentro da pasta escolhida.</td><td>Mostra a diferença e pergunta.</td><td class="no">Hub Agente, Hub Code</td></tr>
+        <tr data-in="ac"><th scope="row">Rodar comandos</th><td class="no">Usa o PowerShell, ou o Bash no Linux. Deixa servidores e tarefas longas em segundo plano.</td><td>Mostra o comando e pergunta. Dá para liberar o mesmo comando.</td><td class="no">Hub Agente, Hub Code</td></tr>
+        <tr data-in="a"><th scope="row">Navegador</th><td class="no">Abre, lê, clica, escreve, baixa e depura páginas, numa janela que você também usa.</td><td>Por site. <code>localhost</code> não pergunta.</td><td class="no">Hub Agente</td></tr>
+        <tr data-in="cm"><th scope="row">Pesquisar na internet</th><td class="no">Procura no DuckDuckGo e lê páginas, sem entrar em contas.</td><td>No Hub Code, por site. No celular, quando a conversa já tem dados seus.</td><td class="no">Hub Code, Celular</td></tr>
+        <tr data-in="ac"><th scope="row">Programas do Windows</th><td class="no">Abre um programa, lê os botões e campos, clica e escreve.</td><td>Por programa, em cada conversa. Enviar, excluir e pagar, sempre.</td><td class="no">Hub Agente, Hub Code</td></tr>
+        <tr data-in="acm"><th scope="row">Imagens e vídeos</th><td class="no">Cria e muda imagens e faz vídeos curtos, com o ComfyUI do PC.</td><td>Mostra o pedido e pergunta.</td><td class="no">Hub Agente, Hub Code, Celular</td></tr>
+        <tr data-in="ac"><th scope="row">Subagentes</th><td class="no">Passa partes do estudo a até seis ajudantes, que só leem.</td><td>Não pergunta.</td><td class="no">Hub Agente, Hub Code</td></tr>
+        <tr data-in="ac"><th scope="row">Skills</th><td class="no">Segue instruções prontas para um tipo de tarefa, no formato do Claude Code.</td><td>Usar as suas, não. As do projeto, na primeira vez. Criar ou mudar, sempre.</td><td class="no">Hub Agente, Hub Code</td></tr>
+        <tr data-in="ac"><th scope="row">Conectores MCP</th><td class="no">Usa programas e serviços que você ligou.</td><td>A cada uso, ou uma vez por ferramenta na conversa.</td><td class="no">Hub Agente, Hub Code</td></tr>
+        <tr data-in="m"><th scope="row">Arquivos do celular</th><td class="no">Lê documentos e escreve textos na pasta que você liberou. Não apaga.</td><td>Ler, não. Escrever, sempre.</td><td class="no">Celular</td></tr>
+        <tr data-in="m"><th scope="row">Agenda, alarme e timer</th><td class="no">Lê a agenda e cria compromissos, alarmes e timers.</td><td>Ler, não. Criar, sempre.</td><td class="no">Celular</td></tr>
+        <tr data-in="m"><th scope="row">Outros apps do celular</th><td class="no">Abre um app, lê a tela, toca e escreve. Fica fora de bancos e cofres de senha que reconhece pelo nome.</td><td>Por app, em cada conversa. Enviar, pagar e apagar, sempre.</td><td class="no">Celular</td></tr>
+        <tr data-in="m"><th scope="row">Termux</th><td class="no">Roda comandos no terminal do celular.</td><td>Sempre, com o comando inteiro na tela.</td><td class="no">Celular</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="mais">
+    <div class="say">
+      <h2>Além da conversa</h2>
+      <p>O painel também acha modelos para o seu PC, cria imagens, vídeos e fala, e guarda a conta de tudo o que passou pelo hub.</p>
+    </div>
+    <div class="pair">
+      <figure><img src="img/tela-loja.webp" width="1440" height="900" loading="lazy" alt="Janela Modelos para este PC: lista de modelos do Hugging Face com o aviso Cabe na placa, o tamanho e o botão Baixar"><figcaption><b>Modelos que cabem no seu PC.</b> O hub lê a placa e a memória e diz, em cada modelo do Hugging Face, se cabe. Baixa, confere e já deixa pronto para usar.</figcaption></figure>
+      <figure><img src="img/tela-pedidos.webp" width="1440" height="900" loading="lazy" alt="Tela Requisições: hora, modelo, origem, resultado, tokens, tempo e velocidade de cada pedido"><figcaption><b>Cada pedido fica anotado.</b> Hora, modelo, origem, tokens e velocidade dos últimos 1.000, sem o texto das conversas.</figcaption></figure>
+    </div>
+    <ul class="facts three">
+      <li><b>Imagens</b> Cria, edita, amplia e tira o fundo, com o ComfyUI.</li>
+      <li><b>Vídeos e filmes</b> Clipes de 3 ou 5 s. Uma história vira até 12 cenas, que você revisa antes. Sem som.</li>
+      <li><b>Voz</b> Lê um texto com a voz de uma gravação sua ou de quem autorizou.</li>
+      <li><b>Experts por assunto</b> Mostra que partes do modelo trabalham mais em código, matemática ou português.</li>
+      <li><b>Conversas em todo lugar</b> Se você ligar, as do painel aparecem no PC e no celular.</li>
+      <li><b>Papel de parede</b> Nove temas em 3D no Wallpaper Engine, com os números do hub.</li>
+    </ul>
+  </section>
+
+  <section id="qual">
+    <div class="say"><h2>Qual usar</h2><p>Todos falam com o mesmo hub. O modelo que você carrega em um aparece nos outros.</p></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Comparação das ferramentas"><table>
+      <thead><tr><th scope="col">Quero</th><th scope="col">Desktop</th><th scope="col">Web</th><th scope="col">Celular</th><th scope="col">Terminal</th><th scope="col">Hub Code</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Conversar com o modelo</th><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td><td>Sim</td></tr>
+        <tr><th scope="row">Carregar e descarregar modelos</th><td class="no">Escolhe o modelo</td><td>Sim</td><td>Sim</td><td>Sim</td><td class="no">Escolhe o modelo</td></tr>
+        <tr><th scope="row">Mudar arquivos do projeto</th><td>Sim</td><td class="no">Não</td><td class="no">Só textos da pasta liberada</td><td class="no">Não</td><td>Sim</td></tr>
+        <tr><th scope="row">Criar imagens e vídeos</th><td>Com ComfyUI</td><td>Com ComfyUI</td><td>Com ComfyUI</td><td class="no">Não</td><td>Com ComfyUI</td></tr>
+        <tr><th scope="row">Acompanhar a placa</th><td>Resumo</td><td>Completo</td><td>Completo</td><td>Completo</td><td>Resumo</td></tr>
+        <tr><th scope="row">Funciona em</th><td>Windows e Linux</td><td>Qualquer navegador</td><td>Android 8 ou mais novo</td><td>Windows</td><td>Windows, com Node.js 22</td></tr>
+      </tbody></table></div>
+  </section>
+
+  <section id="api">
+    <div class="say">
+      <h2>API: use nos seus programas</h2>
+      <p>Troque o endereço e a chave no programa que você já usa. Um nome de modelo que o hub não conhece vai para o modelo padrão.</p>
+    </div>
+    <div class="how">
+      <div><h3>Padrão OpenAI</h3><div class="cmd"><code>http://127.0.0.1:8088/v1</code><button type="button" data-copy>Copiar</button></div></div>
+      <div><h3>Padrão Anthropic</h3><div><p>Também serve para o Claude Code. A chave vai em <code>x-api-key</code>.</p><div class="cmd"><code>http://127.0.0.1:8088</code><button type="button" data-copy>Copiar</button></div></div></div>
+      <div><h3>Primeiro pedido</h3><div><p>Troque <code>SUA_CHAVE</code> pela chave do hub.</p><div class="cmd"><code class="many">curl http://127.0.0.1:8088/v1/chat/completions \
+  -H "Authorization: Bearer SUA_CHAVE" \
+  -H "Content-Type: application/json" \
+  -d '{"model": "auto", "messages": [{"role": "user", "content": "Olá!"}]}'</code><button type="button" data-copy>Copiar</button></div></div></div>
+    </div>
+  </section>
+
+  <section id="limites">
+    <div class="say"><h2>Privacidade e limites</h2><p>O que fica no seu PC, o que sai dele e o que ainda pede cuidado.</p></div>
+    <dl class="how">
+      <div><dt>Fica no PC</dt><dd><p>Os modelos rodam nele, e o hub não anota o texto das conversas nos registros. As conversas do painel ficam no navegador, a menos que você escolha guardá-las no hub.</p></dd></div>
+      <div><dt>Usa a internet</dt><dd><p>Buscar e baixar modelos, verificar versões dos motores e as tarefas em que o agente abre sites, pesquisa ou usa um conector.</p></dd></div>
+      <div><dt>Rede local</dt><dd><p>Instalado, o hub atende só no próprio PC. Se você abrir para a rede sem HTTPS, a chave e as conversas passam sem criptografia. O Tailscale resolve isso.</p></dd></div>
+      <div><dt>Comandos</dt><dd><p>Um comando aprovado roda com as permissões do seu usuário e alcança fora da pasta. “Desfazer a tarefa” não cobre o que ele mudou lá. Leia antes de permitir.</p></dd></div>
+      <div><dt>Sem criptografia</dt><dd><p>As conversas do Hub Agente, e as que você guarda no hub, ficam em arquivos comuns no disco.</p></dd></div>
+    </dl>
+  </section>
+
+  <section id="instalar">
+    <div class="say"><h2>Instalar</h2><p>Comece pelo Hub Web, no PC que vai rodar os modelos. A instalação é só para o seu usuário e não pede administrador. Sem placa de vídeo também funciona, mais devagar.</p></div>
+    <dl class="how">
+      <div><dt>1. Hub Web</dt><dd><p>O hub e o painel, para Windows de 64 bits. Ele abre no navegador com a chave já copiada: cole com <kbd>Ctrl+V</kbd>.</p><p class="get"><a href="https://github.com/k19x/hub/releases/download/v0.11.0/Hub-Web-1.2.0-instalador.exe">Baixar o Hub Web 1.2.0</a><span>.exe, 13 MB</span></p></dd></div>
+      <div><dt>2. Motor e modelo</dt><dd><p>Baixe o <a href="https://github.com/ggml-org/llama.cpp/releases">llama.cpp</a>. No ícone do Hub Web, ao lado do relógio, use <b>Escolher o motor</b> e aponte o <code>llama-server.exe</code>. Depois, no painel, abra <b>Modelos</b> e <b>Baixar modelo</b>.</p></dd></div>
+      <div><dt>3. Hub Agente</dt><dd><p>Para Windows de 64 bits, neste ou em outro PC. Precisa do <a href="https://github.com/PowerShell/PowerShell/releases">PowerShell 7</a> para rodar comandos. No primeiro uso, informe o endereço do hub e a chave.</p><p class="get"><a href="https://github.com/k19x/hub/releases/download/v0.11.0/Hub-Agente-0.11.0-instalador.exe">Baixar o Hub Agente 0.11.0</a><span>.exe, 108 MB</span></p><p>No Linux, use a <a href="https://github.com/k19x/hub/releases/tag/v0.9.0">versão 0.9.0, em AppImage</a>.</p></dd></div>
+      <div><dt>Celular</dt><dd><p>Instale o <a href="https://github.com/k19x/hub/releases/tag/v0.10.0">app Android 0.5.0</a> e o Tailscale, no PC e no celular. No PC do hub, publique o endereço para os seus aparelhos:</p><div class="cmd"><code>tailscale serve --bg --https=443 http://127.0.0.1:8088</code><button type="button" data-copy>Copiar</button></div></dd></div>
+      <div><dt>Terminal e Hub Code</dt><dd><p>Ainda não têm instalador publicado. As novidades saem na página de <a href="https://github.com/k19x/hub/releases">versões</a>.</p></dd></div>
+    </dl>
+    <p class="note">Os instaladores ainda não têm assinatura digital, e o Windows pode avisar que o autor é desconhecido. Compare o arquivo com o SHA-256 das <a href="https://github.com/k19x/hub/releases/latest">notas da versão</a> antes de abrir.</p>
+  </section>
+</main>
+<footer><svg aria-hidden="true"><use href="#h"/></svg><p>As telas são dos programas de verdade, ligados a um hub de demonstração. Os modelos, as respostas e as velocidades nelas são exemplos. Algumas são da versão em desenvolvimento e podem ter mais do que a publicada. <a href="https://github.com/k19x/hub">Hub no GitHub</a></p></footer>
+<p class="sr" role="status" id="live"></p>
+<script src="gravado.js"></script>
+<script src="gravado-code.js"></script>
+<script src="site.js"></script>
+</body>
+</html>
