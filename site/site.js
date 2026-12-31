@@ -1,31 +1,59 @@
-// The page about the project: the map at the top, the recordings, and the two terminals, which are text replayed from gravado.js and gravado-code.js
-const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+// The page about the project: the rail and the Favo, then each part. The two terminals are text replayed from gravado.js and gravado-code.js
+const $ = id => document.getElementById(id), calm = matchMedia("(prefers-reduced-motion:reduce)").matches, root = document.documentElement;
 
-/* the map: it fills while the band is yellow, as a model that loads, and then follows the recorded use of the experts */
+/* the rail: the part on the screen, and how much of the page was read */
 {
-  const c = $("map"), g = c.getContext("2d"), hero = $("inicio"), [COLS, ROWS, maps] = MAPA, sets = maps.map(m => [...m].map(x => x / 9)); let now = sets[0].slice(), to = 0, seen = true, w = 0, h = 0, fill = calm ? 1 : 0, last = 0, next = 0;
+  const links = [...$("nav").querySelectorAll("a")], parts = links.map(a => document.querySelector(a.getAttribute("href"))), phone = matchMedia("(max-width:680px)"), say = $("favoBtn").querySelector(".t"); let asked = false;
+  links.forEach(a => { a.title = a.textContent; });
+  const mark = () => { asked = false; const end = root.scrollHeight - innerHeight; root.style.setProperty("--read", end > 0 ? Math.min(1, scrollY / end).toFixed(4) : 0); let k = 0; parts.forEach((p, i) => { if (p.getBoundingClientRect().top < innerHeight * .4) k = i; }); if (end - scrollY < 2) k = parts.length - 1; links.forEach((a, i) => { if (i === k) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    // on a phone the bar has only some parts: the button of the Favo says the name of the others
+    const out = phone.matches && !links[k].matches(".foot"), name = out ? links[k].textContent : "Ir para"; $("favoBtn").classList.toggle("here", out); if (say.textContent !== name) say.textContent = name; };
+  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(mark); } }; addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); mark();
+}
+
+/* the Favo: Ctrl+K or its button. [part, name, what it has, column, line, and the place on a phone] */
+{
+  const HIVE = [["inicio", "Início", "O que é o Hub", 0, 0, 0, 0], ["como", "Como funciona", "Do pedido à placa", 1, 0, 1, 0], ["desktop", "Desktop", "Na sua pasta", 2, 0, 2, 0], ["web", "Web", "O painel", 3, 0, .5, 1], ["celular", "Celular", "De qualquer lugar", -.5, 1, 1.5, 1], ["terminal", "Terminal", "Pelo teclado", .5, 1, 0, 2], ["instalar", "Instalar", "Comece aqui", 1.5, 1, 1, 2], ["code", "Hub Code", "Agente no terminal", 2.5, 1, 2, 2], ["ferramentas", "Ferramentas", "O que o agente faz", 3.5, 1, .5, 3], ["mais", "Além da conversa", "Imagens, vídeo, voz", 0, 2, 1.5, 3], ["qual", "Qual usar", "Os cinco lado a lado", 1, 2, 0, 4], ["api", "API", "Nos seus programas", 2, 2, 1, 4], ["limites", "Privacidade", "O que sai do PC", 3, 2, 2, 4]];
+  const box = $("favo"), hive = $("hive"), phone = matchMedia("(max-width:680px)"), icon = id => $("nav").querySelector(`[href="#${id}"] use`).getAttribute("href");
+  hive.innerHTML = HIVE.map(([id, name, say, x, y, px, py]) => `<a class="cell${id === "instalar" ? " core" : ""}" href="#${id}" style="--x:${x};--y:${y};--px:${px};--py:${py};--d:${Math.hypot(1.5 - x, 1 - y).toFixed(2)}"><svg class="ico" aria-hidden="true"><use href="${icon(id)}"/></svg><b>${name}</b><small>${say}</small></a>`).join("");
+  const cells = [...hive.children], open = () => { box.showModal(); cells[6].focus(); };
+  $("favoBtn").onclick = open; $("favoShut").onclick = () => box.close(); hive.onclick = e => { if (e.target.closest("a")) box.close(); }; box.onclick = e => { if (e.target === box) box.close(); };
+  addEventListener("keydown", e => { if ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && e.key.toLowerCase() === "k") { e.preventDefault(); if (box.open) box.close(); else open(); } });
+  // an arrow goes to the nearest cell on that side
+  box.onkeydown = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key], at = cells.indexOf(document.activeElement); if (!d || at < 0) return; e.preventDefault(); const spot = i => phone.matches ? HIVE[i].slice(5) : HIVE[i].slice(3, 5), [x, y] = spot(at); let best = -1, far = 1e9; cells.forEach((c, i) => { const [a, b] = spot(i), along = (a - x) * d[0] + (b - y) * d[1], off = Math.abs((a - x) * d[1]) + Math.abs((b - y) * d[0]); if (along > 0 && along + off * 2 < far) { far = along + off * 2; best = i; } }); if (best >= 0) cells[best].focus(); };
+}
+/* the map: it fills while the stage is yellow, as a model that loads, and then follows the recorded use of the experts */
+{
+  const c = $("map"), g = c.getContext("2d"), [COLS, ROWS, maps] = MAPA, sets = maps.map(m => [...m].map(x => x / 9)); let now = sets[0].slice(), to = 0, seen = true, w = 0, h = 0, fill = calm ? 1 : 0, last = 0, next = 0;
   const size = () => { const k = Math.min(2, devicePixelRatio || 1), b = c.getBoundingClientRect(); w = b.width; h = b.height; c.width = w * k; c.height = h * k; g.setTransform(k, 0, 0, k, 0, 0); draw(); };
   function draw() {
-    g.clearRect(0, 0, w, h); const r = Math.max(6, w / COLS / 1.62), dx = r * 1.74, dy = r * 1.5, cols = Math.ceil(w / dx) + 1, rows = Math.floor(h / dy); g.fillStyle = "#04120a";
+    g.clearRect(0, 0, w, h); /* whole cells only, and as large as the 24 lines allow */ const fit = Math.max(w / (COLS + .5) / 1.74, h / (ROWS * 1.5 + .5)), cols = Math.max(1, Math.min(COLS, Math.floor(w / fit / 1.74 - .5))), r = w / (cols + .5) / 1.74, dx = r * 1.74, dy = r * 1.5, rows = Math.min(ROWS, Math.floor((h - r * .5) / dy)); g.fillStyle = "#04120a";
     for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
-      const v = now[(y % ROWS) * COLS + x % COLS], on = fill >= 1 || (x + (y % 3) * .7) / cols < fill, s = r * (on ? .2 + .8 * Math.sqrt(v) : .16), cx = x * dx + (y % 2) * dx / 2 + r, cy = y * dy + r;
+      const v = now[y * COLS + x], on = fill >= 1 || (x + (y % 3) * .7) / cols < fill, s = r * (on ? .2 + .8 * Math.sqrt(v) : .16), cx = x * dx + (y % 2) * dx / 2 + r, cy = y * dy + r;
       g.globalAlpha = on ? .3 + .7 * v : .28; g.beginPath(); for (let a = 0; a < 6; a++) { const t = Math.PI / 3 * a + Math.PI / 6; g[a ? "lineTo" : "moveTo"](cx + s * Math.cos(t), cy + s * Math.sin(t)); } g.fill();
     } g.globalAlpha = 1;
   }
-  const ready = () => { fill = 1; hero.dataset.state = "ready"; $("state").textContent = "Pronto"; };
+  const ready = () => { fill = 1; root.dataset.hub = "ready"; $("state").textContent = "Pronto"; };
   function step(t) {
     const d = Math.min(60, t - last || 16); last = t; if (seen && !document.hidden) {
       if (fill < 1) { fill += d / 1700; if (fill >= 1) ready(); } else { if (t > next) { next = t + 1500; to = (to + 1) % sets.length; } const e = 1 - Math.exp(-d / 260); for (let i = 0; i < now.length; i++) now[i] += (sets[to][i] - now[i]) * e; } draw(); }
     requestAnimationFrame(step);
   }
   new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(c); new ResizeObserver(size).observe(c);
-  if (!calm) { hero.dataset.state = "busy"; $("state").textContent = "Carregando"; requestAnimationFrame(step); }
+  if (!calm) { root.dataset.hub = "busy"; $("state").textContent = "Carregando"; requestAnimationFrame(step); }
+}
+
+/* what "auto" does with each request: the rules of choose(), in hub.py. The reading is green when the model is already loaded, yellow when it has to load */
+{
+  const ASKS = [["Corrija este script", "qwen4", "qwen4-balanced", "O pedido parece código, e este é o modelo escolhido para código."], ["Explique o que é DNS", "qwen4", "qwen4", "Já está na placa e serve. Não gasta tempo com uma troca."], ["O que há nesta foto?", "qwen4-balanced", "qwen4", "O modelo na placa não lê imagens. O padrão lê."], ["Resuma este livro", "muse", "qwen4", "O texto não cabe nos 128 mil tokens do modelo na placa. No padrão, cabe."]], out = $("choice").querySelectorAll("dd");
+  $("asks").innerHTML = ASKS.map(([t], i) => `<button type="button" aria-pressed="${!i}">${t}</button>`).join("");
+  $("asks").onclick = e => { const b = e.target.closest("button"); if (!b) return; const all = [...$("asks").children]; for (const x of all) x.setAttribute("aria-pressed", x === b); ASKS[all.indexOf(b)].slice(1).forEach((t, i) => { out[i].textContent = t; }); const swap = out[0].textContent !== out[1].textContent; $("choice").dataset.swap = swap; out[3].textContent = swap ? "Sim" : "Não"; };
 }
 
 /* a recording plays only while it is on the screen, and only if the person did not stop it */
 function player(box, video) {
   const b = box.querySelector(".pause"); let wants = !calm, seen = false;
-  const go = () => { b.textContent = wants ? "Pausar" : "Reproduzir"; if (wants && seen) video.play().catch(() => {}); else video.pause(); };
+  const go = () => { b.textContent = wants ? "Pausar" : "Reproduzir"; box.classList.toggle("on", wants); if (wants && seen) video.play().catch(() => {}); else video.pause(); };
   b.onclick = () => { wants = !wants; go(); }; new IntersectionObserver(e => { seen = e[0].isIntersecting; go(); }, { threshold: .25 }).observe(box); go();
   return { go, play() { wants = true; go(); } };
 }
@@ -34,15 +62,15 @@ const boxes = [...document.querySelectorAll("[data-player]")].map(b => player(b,
 /* the four moments of the task */
 {
   const v = document.querySelector("#desktop video"), STEPS = [[0, "Peça"], [3.7, "Ele lê o projeto"], [7.1, "Você decide"], [12.1, "Pronto, e dá para desfazer"]];
-  $("steps").innerHTML = STEPS.map(([t, s]) => `<li><button type="button" data-t="${t}">${s}</button></li>`).join(""); const all = [...$("steps").querySelectorAll("button")];
-  const mark = () => { const t = v.currentTime, end = v.duration || 15.5; all.forEach((b, i) => { const a = STEPS[i][0], z = STEPS[i + 1]?.[0] ?? end; b.style.setProperty("--at", Math.max(0, Math.min(1, (t - a) / (z - a)))); if (t >= a && t < z) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); }); if (!v.paused) requestAnimationFrame(mark); };
+  $("steps").innerHTML = STEPS.map(([t, s]) => `<li><button type="button" data-t="${t}">${s}</button></li>`).join(""); const all = [...$("steps").querySelectorAll("button")]; let frame = 0;
+  const mark = () => { const t = v.currentTime, end = v.duration || 15.5; all.forEach((b, i) => { const a = STEPS[i][0], z = STEPS[i + 1]?.[0] ?? end; b.style.setProperty("--at", Math.max(0, Math.min(1, (t - a) / (z - a)))); if (t >= a && t < z) b.setAttribute("aria-current", "step"); else b.removeAttribute("aria-current"); }); cancelAnimationFrame(frame); if (!v.paused) frame = requestAnimationFrame(mark); };
   v.onplay = v.onseeked = mark; $("steps").onclick = e => { const b = e.target.closest("button"); if (!b) return; const jump = () => { v.currentTime = +b.dataset.t + .05; }; if (v.readyState) jump(); else { v.addEventListener("loadedmetadata", jump, { once: true }); v.load(); } if (!calm) boxes[0].play(); };
 }
 
 /* the themes of the panel */
 {
   const THEMES = [["sinal", "Sinal"], ["colmeia", "Colmeia"], ["nucleo", "Núcleo"], ["galaxia", "Galáxia"], ["cerebro", "Cérebro"], ["impresso", "Impresso"]], v = $("theme");
-  $("themes").innerHTML = THEMES.map(([k, n], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}">${n}</button>`).join("");
+  $("themes").innerHTML = THEMES.map(([k, n], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}"><img src="img/web-${k}.webp" width="1200" height="750" loading="lazy" alt="">${n}</button>`).join("");
   $("themes").onclick = e => { const b = e.target.closest("button"); if (!b) return; for (const x of $("themes").children) x.setAttribute("aria-pressed", x === b); v.poster = `img/web-${b.dataset.k}.webp`; v.src = `video/web-${b.dataset.k}.mp4`; boxes[1].go(); };
 }
 
@@ -54,25 +82,23 @@ function terminal(T, pre, chapters, pause, names, still) {
   const line = runs => runs.map(([t, f, b, bold]) => { const s = document.createElement("span"); s.textContent = t; s.style.cssText = `color:#${T.colors[f]};background:#${T.colors[b]};width:${[...t].length}ch${bold ? ";font-weight:600" : ""}`; return s; });
   function seek(t) { if (t < at) { i = 0; } at = t; const now = {}; while (i < T.frames.length && T.frames[i][0] <= t) Object.assign(now, T.frames[i++][1]); for (const y in now) rows[y].replaceChildren(...line(now[y])); let k = 0; T.marks.forEach((m, n) => { if (t >= m[0]) k = n; }); [...chapters.children].forEach((b, n) => { if ((b.getAttribute("aria-pressed") === "true") !== (n === k)) b.setAttribute("aria-pressed", n === k); }); }
   chapters.innerHTML = T.marks.map((m, n) => `<button type="button" data-t="${m[0]}" aria-pressed="${!n}">${names[n]}</button>`).join("");
-  const run = t => { const d = Math.min(200, t - last); last = t; if (wants && seen && !document.hidden) seek(at + d >= T.len ? 0 : at + d); if (wants && seen) requestAnimationFrame(run); }, go = () => { pause.textContent = wants ? "Pausar" : "Reproduzir"; if (wants && seen) requestAnimationFrame(t => { last = t; run(t); }); };
+  const run = t => { const d = Math.min(200, t - last); last = t; if (wants && seen && !document.hidden) seek(at + d >= T.len ? 0 : at + d); if (wants && seen) requestAnimationFrame(run); }, go = () => { pause.textContent = wants ? "Pausar" : "Reproduzir"; pre.parentNode.classList.toggle("on", wants); if (wants && seen) requestAnimationFrame(t => { last = t; run(t); }); };
   chapters.onclick = e => { const b = e.target.closest("button"); if (b) seek(+b.dataset.t + (wants ? 0 : 2500)); }; pause.onclick = () => { wants = !wants; go(); };
   new IntersectionObserver(e => { const was = seen; seen = e[0].isIntersecting; if (seen !== was) go(); }, { threshold: .2 }).observe(pre); seek(calm ? still : 400); go(); new ResizeObserver(fit).observe(pre);
 }
 terminal(TERMINAL, $("term"), $("chapters"), $("termPause"), ["Painel", "Linha do tempo", "Conversa", "Totais"], 4000);
 terminal(CODIGO, $("codeTerm"), $("codeChapters"), $("codePause"), ["O pedido", "A mudança", "O teste passa", "Os temas"], 13000);
 
-/* what "auto" does with each request: the rules of choose(), in hub.py */
+/* the tools of each program: how many there are, and how many of them ask */
 {
-  const ASKS = [["Corrija este script", "qwen4", "qwen4-balanced", "O pedido parece código, e este é o modelo escolhido para código."], ["Explique o que é DNS", "qwen4", "qwen4", "Já está na placa e serve. Não gasta tempo com uma troca."], ["O que há nesta foto?", "qwen4-balanced", "qwen4", "O modelo na placa não lê imagens. O padrão lê."], ["Resuma este livro", "muse", "qwen4", "O texto não cabe nos 128 mil tokens do modelo na placa. No padrão, cabe."]], out = $("choice").querySelectorAll("dd");
-  $("asks").innerHTML = ASKS.map(([t], i) => `<button type="button" aria-pressed="${!i}">${t}</button>`).join("");
-  $("asks").onclick = e => { const b = e.target.closest("button"); if (!b) return; const all = [...$("asks").children]; for (const x of all) x.setAttribute("aria-pressed", x === b); ASKS[all.indexOf(b)].slice(1).forEach((t, i) => { out[i].textContent = t; }); };
-}
-
-/* the tools of each program */
-{
-  const WHERE = [["", "Todas"], ["a", "Hub Agente"], ["c", "Hub Code"], ["m", "Celular"]];
-  $("where").innerHTML = WHERE.map(([k, n], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}">${n}</button>`).join("");
-  $("where").onclick = e => { const b = e.target.closest("button"); if (!b) return; for (const x of $("where").children) x.setAttribute("aria-pressed", x === b); for (const r of $("tools").rows) r.hidden = !r.dataset.in.includes(b.dataset.k); };
+  const WHERE = [["", "Todas"], ["a", "Hub Agente"], ["c", "Hub Code"], ["m", "Celular"]], rows = [...$("tools").rows];
+  $("where").innerHTML = WHERE.map(([k, n], i) => `<button type="button" data-k="${k}" aria-pressed="${!i}">${n}<span>${rows.filter(r => r.dataset.in.includes(k)).length}</span></button>`).join("");
+  $("where").onclick = e => {
+    const b = e.target.closest("button"); if (!b) return;
+    for (const x of $("where").children) x.setAttribute("aria-pressed", x === b);
+    for (const r of rows) r.hidden = !r.dataset.in.includes(b.dataset.k);
+    for (const d of $("tally").children) d.lastElementChild.textContent = rows.filter(r => !r.hidden && r.dataset.ask === d.dataset.ask).length;
+  };
 }
 
 document.addEventListener("click", async e => { const b = e.target.closest("[data-copy]"); if (!b) return; const code = b.previousElementSibling; try { await navigator.clipboard.writeText(code.textContent); b.textContent = "Copiado"; $("live").textContent = "Comando copiado"; } catch { getSelection().selectAllChildren(code); b.textContent = "Ctrl+C"; } setTimeout(() => { b.textContent = "Copiar"; $("live").textContent = ""; }, 1800); });
